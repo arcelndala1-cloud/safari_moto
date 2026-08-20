@@ -138,9 +138,10 @@ try {
         
         // Find the corresponding booking_id from the payments table
         $stmtFind = $conn->prepare("
-            SELECT booking_id, user_id 
-            FROM payments 
-            WHERE checkout_request_id = ? 
+            SELECT p.booking_id, b.user_id
+            FROM payments p
+            JOIN bookings b ON b.id = p.booking_id
+            WHERE p.checkout_request_id = ?
             LIMIT 1
         ");
         

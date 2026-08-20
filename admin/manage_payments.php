@@ -35,14 +35,14 @@ if (isset($_POST['confirm_payment'])) {
         
         $conn->begin_transaction();
         
-        // Update payment status to Paid
-        $stmtPay = $conn->prepare("UPDATE payments SET payment_status = 'Paid' WHERE id = ?");
+        // Confirm the payment and keep the booking ledger in sync.
+        $stmtPay = $conn->prepare("UPDATE payments SET payment_status = 'Paid', confirmed_at = NOW() WHERE id = ? AND payment_status = 'Pending'");
         $stmtPay->bind_param("i", $payment_id);
         $stmtPay->execute();
         $stmtPay->close();
         
         // Update booking payment status to Paid
-        $stmtBook = $conn->prepare("UPDATE bookings SET payment_status = 'Paid' WHERE id = ?");
+        $stmtBook = $conn->prepare("UPDATE bookings SET payment_status = 'Paid', booking_status = CASE WHEN booking_status = 'Pending' THEN 'Approved' ELSE booking_status END WHERE id = ?");
         $stmtBook->bind_param("i", $booking_id);
         $stmtBook->execute();
         $stmtBook->close();
@@ -339,7 +339,7 @@ include '../includes/header.php';
                                                 $confirm_msg = "Are you sure you want to confirm payment #PAY-00" . $p['id'] . "?";
                                                 if ($p['payment_method'] === 'Cash') {
                                                     $confirm_msg = "Do you verify physical cash has been collected for #PAY-00" . $p['id'] . "?";
-                                                } elseif ($p['payment_method'] === 'M-Pesa') {
+                                                } elseif (stripos($p['payment_method'], 'M-Pesa') !== false) {
                                                     $confirm_msg = "Do you verify the M-Pesa transaction is verified for #PAY-00" . $p['id'] . "?";
                                                 }
                                                 ?>

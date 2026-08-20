@@ -68,11 +68,10 @@ if (isset($_POST['simulate_mpesa_payment']) && $active_invoice) {
                     transaction_code, 
                     checkout_request_id,
                     payment_status, 
-                    payment_date,
                     confirmed_at,
                     admin_notes,
                     created_at
-                ) VALUES (?, ?, 'M-Pesa (Simulated)', ?, ?, 'Paid', NOW(), NOW(), ?, NOW())
+                ) VALUES (?, ?, 'M-Pesa (Demo)', ?, ?, 'Paid', NOW(), ?, NOW())
             ");
             
             if (!$stmt) {
@@ -88,13 +87,13 @@ if (isset($_POST['simulate_mpesa_payment']) && $active_invoice) {
             $payment_id = $stmt->insert_id;
             $stmt->close();
             
-            // Update booking - mark as PAID and APPROVED
+            // Demo payments are completed immediately for testing.
             $stmtBook = $conn->prepare("
                 UPDATE bookings 
                 SET payment_status = 'Paid',
-                    booking_status = CASE 
-                        WHEN booking_status = 'Pending' THEN 'Approved' 
-                        ELSE booking_status 
+                    booking_status = CASE
+                        WHEN booking_status = 'Pending' THEN 'Approved'
+                        ELSE booking_status
                     END
                 WHERE id = ?
             ");
@@ -184,11 +183,10 @@ if (isset($_POST['process_card']) && $active_invoice) {
                     payment_method, 
                     transaction_code, 
                     payment_status, 
-                    payment_date,
                     confirmed_at,
                     admin_notes,
                     created_at
-                ) VALUES (?, ?, 'Card', ?, 'Paid', NOW(), NOW(), ?, NOW())
+                ) VALUES (?, ?, 'Card (Demo)', ?, 'Paid', NOW(), ?, NOW())
             ");
             if (!$stmt) {
                 throw new Exception("Prepare failed: " . $conn->error);
@@ -201,13 +199,13 @@ if (isset($_POST['process_card']) && $active_invoice) {
             }
             $stmt->close();
             
-            // Update booking
+            // Demo card payments are completed immediately for testing.
             $stmtBook = $conn->prepare("
                 UPDATE bookings 
                 SET payment_status = 'Paid',
-                    booking_status = CASE 
-                        WHEN booking_status = 'Pending' THEN 'Approved' 
-                        ELSE booking_status 
+                    booking_status = CASE
+                        WHEN booking_status = 'Pending' THEN 'Approved'
+                        ELSE booking_status
                     END
                 WHERE id = ?
             ");
@@ -263,10 +261,10 @@ if (isset($_POST['process_cash']) && $active_invoice) {
                 amount, 
                 payment_method, 
                 transaction_code, 
-                payment_status, 
-                payment_notes,
+                    payment_status,
+                    admin_notes,
                 created_at
-            ) VALUES (?, ?, 'Cash', ?, 'Pending', 'Cash payment committed, awaiting admin confirmation', NOW())
+                ) VALUES (?, ?, 'Cash', ?, 'Pending', 'Cash payment committed, awaiting admin confirmation', NOW())
         ");
         if (!$stmt) {
             throw new Exception("Prepare failed: " . $conn->error);

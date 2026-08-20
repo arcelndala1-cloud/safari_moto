@@ -393,7 +393,11 @@ function handleMpesaCallback($callbackData)
         // If payment was successful, update booking
         if ($paymentStatus === 'Paid') {
             $stmt2 = $conn->prepare("
-                SELECT booking_id, user_id FROM payments WHERE checkout_request_id = ? LIMIT 1
+                SELECT p.booking_id, b.user_id
+                FROM payments p
+                JOIN bookings b ON b.id = p.booking_id
+                WHERE p.checkout_request_id = ?
+                LIMIT 1
             ");
             $stmt2->bind_param("s", $checkoutRequestId);
             $stmt2->execute();

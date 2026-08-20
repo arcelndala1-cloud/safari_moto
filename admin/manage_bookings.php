@@ -88,7 +88,6 @@ if (isset($_POST['decide_extension'])) {
     $request_id = intval($_POST['request_id']);
     $decision = $_POST['extension_status'];
     $admin_reason = trim($_POST['admin_reason'] ?? '');
-    $admin_notes = trim($_POST['admin_notes'] ?? '');
 
     if ($decision === 'Rejected' && $admin_reason === '') {
         $error = "Please include a reason before rejecting an extension request.";
@@ -134,10 +133,15 @@ if (isset($_POST['decide_extension'])) {
                 $notification_msg = "Your extension request for {$req['vehicle_name']} has been rejected. Reason: {$admin_reason}";
             }
             
-            // Update extension request
-            $stmtReq = $conn->prepare("UPDATE extension_requests SET status=?, admin_reason=?, admin_notes=?, decided_at=NOW(), decided_by=? WHERE id=?");
-            $stmtReq->bind_param("sssii", $decision, $admin_reason, $admin_notes, $_SESSION['user_id'], $request_id);
-            $stmtReq->execute();
+            // Update the request using columns available in the installed schema.
+            $stmtReq = $conn->prepare("UPDATE extension_requests SET status=?, admin_reason=?, decided_at=NOW() WHERE id=?");
+            if (!$stmtReq) {
+                throw new Exception("Could not prepare extension decision: " . $conn->error);
+            }
+            $stmtReq->bind_param("ssi", $decision, $admin_reason, $request_id);
+            if (!$stmtReq->execute()) {
+                throw new Exception("Could not save extension decision: " . $stmtReq->error);
+            }
             $stmtReq->close();
 
             if ($conn->commit()) {
@@ -173,7 +177,11 @@ $where_clauses = [];
 $params = [];
 $types = "";
 
-if ($filter_status !== 'all') {
+if ($filter_status === 'active') {
+    // Active rentals include approved bookings currently within their rental dates
+    // as well as rentals already picked up or overdue.
+    $where_clauses[] = "((b.booking_status = 'Approved' AND b.pickup_date <= CURDATE() AND b.return_date >= CURDATE()) OR b.booking_status IN ('Picked Up', 'Active Rental', 'Overdue'))";
+} elseif ($filter_status !== 'all') {
     $where_clauses[] = "b.booking_status = ?";
     $params[] = $filter_status;
     $types .= "s";
@@ -407,7 +415,7 @@ include '../includes/header.php';
                 <div class="col-md-8">
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <?php
-                        $statuses = ['all' => 'All', 'Pending' => 'Pending', 'Approved' => 'Approved', 'Picked Up' => 'Picked Up', 'Active Rental' => 'Active Rental', 'Returned' => 'Returned', 'Completed' => 'Completed', 'Rejected' => 'Rejected', 'Cancelled' => 'Cancelled'];
+                        $statuses = ['all' => 'All', 'Pending' => 'Pending', 'Approved' => 'Approved', 'active' => 'Active Rentals', 'Picked Up' => 'Picked Up', 'Active Rental' => 'Active Rental', 'Overdue' => 'Overdue', 'Returned' => 'Returned', 'Completed' => 'Completed', 'Rejected' => 'Rejected', 'Cancelled' => 'Cancelled'];
                         foreach ($statuses as $val => $label):
                             $is_active = ($filter_status === $val);
                             $active_border = $is_active ? 'var(--accent)' : 'var(--border-light)';
@@ -416,7 +424,9 @@ include '../includes/header.php';
                             
                             // Count for each status
                             $count_sql = "SELECT COUNT(*) as count FROM bookings b";
-                            if ($val !== 'all') {
+                            if ($val === 'active') {
+                                $count_sql .= " WHERE ((b.booking_status = 'Approved' AND b.pickup_date <= CURDATE() AND b.return_date >= CURDATE()) OR b.booking_status IN ('Picked Up', 'Active Rental', 'Overdue'))";
+                            } elseif ($val !== 'all') {
                                 $count_sql .= " WHERE b.booking_status = '$val'";
                             }
                             $count_res = $conn->query($count_sql);

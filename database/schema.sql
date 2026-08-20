@@ -52,7 +52,10 @@ CREATE TABLE IF NOT EXISTS `payments` (
   `amount` DECIMAL(10,2) NOT NULL,
   `payment_method` VARCHAR(50) NOT NULL, -- M-Pesa, Card, Cash
   `transaction_code` VARCHAR(100) NOT NULL UNIQUE,
+  `checkout_request_id` VARCHAR(100) DEFAULT NULL,
   `payment_status` VARCHAR(20) DEFAULT 'Pending', -- Pending, Paid, Failed
+  `confirmed_at` DATETIME DEFAULT NULL,
+  `admin_notes` TEXT DEFAULT NULL,
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (`booking_id`) REFERENCES `bookings`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
