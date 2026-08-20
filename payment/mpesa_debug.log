@@ -1,0 +1,120 @@
+[2026-08-03 04:05:52] === STK Push Initiation ===
+[2026-08-03 04:05:52] Amount: 1200.00, Phone: 254746612060, Order: BK-6
+[2026-08-03 04:05:52] Access Token Response: 
+[2026-08-03 04:05:52] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+
+[2026-08-03 04:07:55] === STK Push Initiation ===
+[2026-08-03 04:07:55] Amount: 1200.00, Phone: 254746612060, Order: BK-6
+[2026-08-03 04:07:56] Access Token Response: 
+[2026-08-03 04:07:56] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+
+[2026-08-03 04:10:51] === STK Push Initiation ===
+[2026-08-03 04:10:51] Amount: 1200.00, Phone: 254713622907, Order: BK-6
+[2026-08-03 04:10:52] Access Token Response: 
+[2026-08-03 04:10:52] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+
+[2026-08-03 04:14:18] === STK Push Initiation ===
+[2026-08-03 04:14:18] Amount: 1200.00, Phone: 254713622907, Order: BK-6
+[2026-08-03 04:14:19] Access Token Response: 
+[2026-08-03 04:14:19] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+
+[2026-08-03 04:17:14] === STK Push Initiation ===
+[2026-08-03 04:17:14] Amount: 1200.00, Phone: 254713622907, Order: BK-6
+[2026-08-03 04:17:15] Access Token Response: 
+[2026-08-03 04:17:15] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+
+[2026-08-03 04:25:44] === STK Push Initiation ===
+[2026-08-03 04:25:44] Amount: 1200.00, Phone: 254713622907, Order: BK-6
+[2026-08-03 04:25:44] Access Token Response: 
+[2026-08-03 04:25:44] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+
+[2026-08-03 04:26:06] === STK Push Initiation ===
+[2026-08-03 04:26:06] Amount: 1200.00, Phone: 254713622907, Order: BK-6
+[2026-08-03 04:26:06] Access Token Response: 
+[2026-08-03 04:26:06] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+
+[2026-08-03 04:26:33] === STK Push Initiation ===
+[2026-08-03 04:26:33] Amount: 1200.00, Phone: 254713622907, Order: BK-6
+[2026-08-03 04:26:33] Access Token Response: 
+[2026-08-03 04:26:33] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+
+[2026-08-03 13:31:39] === STK Push Initiation ===
+[2026-08-03 13:31:39] Amount: 1200.00, Phone: 254713622907, Order: BK-6
+[2026-08-03 13:31:40] Access Token Response: 
+[2026-08-03 13:31:40] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+
+[2026-08-03 13:31:58] === STK Push Initiation ===
+[2026-08-03 13:31:58] Amount: 1200.00, Phone: 254713622907, Order: BK-6
+[2026-08-03 13:31:59] Access Token Response: 
+[2026-08-03 13:31:59] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+
+[2026-08-03 13:33:40] === STK Push Initiation ===
+[2026-08-03 13:33:40] Amount: 1200.00, Phone: 254746612060, Order: BK-6
+[2026-08-03 13:33:40] Access Token Response: 
+[2026-08-03 13:33:40] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+
+[2026-08-03 15:20:59] === STK Push Initiation ===
+[2026-08-03 15:20:59] Amount: 1200.00, Phone: 254746612060, Order: BK-6
+[2026-08-03 15:21:00] Access Token Response: 
+[2026-08-03 15:21:00] Access Token Failed: Array
+(
+    [success] => 
+    [message] => Failed to obtain access token. HTTP Code: 400
+    [response] => 
+)
+

@@ -1,0 +1,75 @@
+[2026-08-03 12:01:22] === NEW CALLBACK ===
+[2026-08-03 12:01:22] Raw Payload: 
+[2026-08-03 12:01:22] Empty payload received
+[2026-08-03 12:16:35] === NEW CALLBACK ===
+[2026-08-03 12:16:35] Raw Payload: {
+    "Body":  {
+                 "stkCallback":  {
+                                     "ResultCode":  0,
+                                     "CheckoutRequestID":  "ws_CO_123456",
+                                     "CallbackMetadata":  {
+                                                              "Item":  [
+                                                                           {
+                                                                               "Value":  "TEST123456",
+                                                                               "Name":  "TransactionID"
+                                                                           },
+                                                                           {
+                                                                               "Value":  1500,
+                                                                               "Name":  "Amount"
+                                                                           },
+                                                                           {
+                                                                               "Value":  254708374149,
+                                                                               "Name":  "PhoneNumber"
+                                                                           }
+                                                                       ]
+                                                          },
+                                     "ResultDesc":  "Success"
+                                 }
+             }
+}
+[2026-08-03 12:16:35] Checkout ID: ws_CO_123456
+[2026-08-03 12:16:35] Result Code: 0
+[2026-08-03 12:16:35] Result Desc: Success
+[2026-08-03 12:16:35] Transaction ID: TEST123456
+[2026-08-03 12:16:35] Amount: 1500
+[2026-08-03 12:16:35] Phone: 254708374149
+[2026-08-03 12:16:35] Payment successful for checkout: ws_CO_123456
+[2026-08-03 12:16:35] Payments updated: 0 row(s)
+[2026-08-03 12:16:35] === CALLBACK COMPLETE ===
+
+[2026-08-03 12:18:32] === NEW CALLBACK ===
+[2026-08-03 12:18:32] Raw Payload: {
+    "Body":  {
+                 "stkCallback":  {
+                                     "ResultCode":  0,
+                                     "CheckoutRequestID":  "ws_CO_789012",
+                                     "CallbackMetadata":  {
+                                                              "Item":  [
+                                                                           {
+                                                                               "Value":  "NGROK123456",
+                                                                               "Name":  "TransactionID"
+                                                                           },
+                                                                           {
+                                                                               "Value":  2500,
+                                                                               "Name":  "Amount"
+                                                                           },
+                                                                           {
+                                                                               "Value":  254708374149,
+                                                                               "Name":  "PhoneNumber"
+                                                                           }
+                                                                       ]
+                                                          },
+                                     "ResultDesc":  "Success"
+                                 }
+             }
+}
+[2026-08-03 12:18:32] Checkout ID: ws_CO_789012
+[2026-08-03 12:18:32] Result Code: 0
+[2026-08-03 12:18:32] Result Desc: Success
+[2026-08-03 12:18:32] Transaction ID: NGROK123456
+[2026-08-03 12:18:32] Amount: 2500
+[2026-08-03 12:18:32] Phone: 254708374149
+[2026-08-03 12:18:32] Payment successful for checkout: ws_CO_789012
+[2026-08-03 12:18:32] Payments updated: 0 row(s)
+[2026-08-03 12:18:32] === CALLBACK COMPLETE ===
+
